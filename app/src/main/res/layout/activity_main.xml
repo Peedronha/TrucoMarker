@@ -19,6 +19,7 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <TextView
+            android:id="@+id/tv_nome_jogador1"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/team_we"
@@ -48,6 +49,27 @@
             android:text="@string/plus_3" />
 
         <Button
+            android:id="@+id/btnPlus6Team1"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/plus_6" />
+
+        <Button
+            android:id="@+id/btnPlus9Team1"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/plus_9" />
+
+        <Button
+            android:id="@+id/btnPlus12Team1"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/plus_12" />
+
+        <Button
             android:id="@+id/btnMinus1Team1"
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="wrap_content"
@@ -75,6 +97,7 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <TextView
+            android:id="@+id/tv_nome_jogador2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/team_they"
@@ -104,6 +127,27 @@
             android:text="@string/plus_3" />
 
         <Button
+            android:id="@+id/btnPlus6Team2"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/plus_6" />
+
+        <Button
+            android:id="@+id/btnPlus9Team2"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/plus_9" />
+
+        <Button
+            android:id="@+id/btnPlus12Team2"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/plus_12" />
+
+        <Button
             android:id="@+id/btnMinus1Team2"
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="wrap_content"
@@ -116,10 +160,33 @@
     <Button
         android:id="@+id/btnReset"
         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="32dp"
+        android:layout_marginHorizontal="32dp"
+        android:layout_marginBottom="16dp"
         android:text="@string/reset_marker"
+        app:layout_constraintBottom_toTopOf="@+id/btnHistorico"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/btnHistorico"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32dp"
+        android:layout_marginBottom="16dp"
+        android:text="Hist. de Jogadas"
+        app:layout_constraintBottom_toTopOf="@+id/btnNomes"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/btnNomes"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32dp"
+        android:layout_marginBottom="32dp"
+        android:text="Inf. Nomes"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
