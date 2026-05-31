@@ -11,12 +11,12 @@
     <string name="nome_do_jogador_1">Jogador 1</string>
     <string name="nome_do_jogador_2">Jogador 2</string>
 
-    <string name="reset_marker">Zerar Marcador</string>
-    <string name="btn_historico">Histórico de Jogadas</string>
-    <string name="btn_nomes">Personalizar Nomes</string>
+    <string name="btn_historico">Histórico</string>
+    <string name="btn_nomes">Nomes</string>
+    <string name="btn_limpar">Limpar</string>
 
     <string name="dialog_title">Fim da Partida</string>
-    <string name="dialog_message">O %1$s ganhou a partida!</string>
+    <string name="dialog_message">Parabéns, %1$s ganhou a partida!</string>
 
     <string name="title_historico">Histórico de Vitórias</string>
     <string name="jogador1_vitorias">Jogador 1: %1$d vitórias</string>
@@ -27,4 +27,7 @@
 
     <string name="marker_reset_toast">Marcador reiniciado</string>
     <string name="history_reset_toast">Histórico zerado com sucesso!</string>
+
+    <string name="dialog_reset_title">Reiniciar Tudo?</string>
+    <string name="dialog_reset_message">Isso apagará os pontos, vitórias e nomes. Deseja continuar?</string>
 </resources>

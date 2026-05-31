@@ -3,50 +3,75 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp">
+    android:background="@color/bg_we_dark"
+    android:padding="24dp">
 
     <TextView
         android:id="@+id/tvTituloHistorico"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
-        android:text="@string/historico_vitorias"
-        android:textSize="28sp"
+        android:text="@string/title_historico"
+        android:textColor="@color/white"
+        android:textSize="24sp"
+        android:letterSpacing="0.1"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
-        android:id="@+id/tvHistoricoJ1"
-        android:layout_width="wrap_content"
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardStats"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="64dp"
-        android:text="@string/jogador1_vitorias"
-        android:textSize="20sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvTituloHistorico" />
+        android:layout_marginTop="48dp"
+        app:cardBackgroundColor="@color/glass_white"
+        app:cardCornerRadius="16dp"
+        app:strokeWidth="0dp"
+        app:layout_constraintTop_toBottomOf="@+id/tvTituloHistorico">
 
-    <TextView
-        android:id="@+id/tvHistoricoJ2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:text="@string/jogador2_vitorias"
-        android:textSize="20sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvHistoricoJ1" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
 
-    <Button
+            <TextView
+                android:id="@+id/tvHistoricoJ1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/jogador1_vitorias"
+                android:textColor="@color/accent_we"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="16dp"
+                android:background="@color/glass_white" />
+
+            <TextView
+                android:id="@+id/tvHistoricoJ2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/jogador2_vitorias"
+                android:textColor="@color/accent_they"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnVoltarHistorico"
-        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        style="@style/Widget.Material3.Button"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="32dp"
-        android:layout_marginBottom="32dp"
-        android:text="@string/voltar"
+        android:layout_height="60dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/btn_voltar"
+        android:textSize="16sp"
+        app:cornerRadius="12dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

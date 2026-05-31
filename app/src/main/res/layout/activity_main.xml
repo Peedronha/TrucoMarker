@@ -5,16 +5,45 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp"
     tools:context=".MainActivity">
 
-    <LinearLayout
-        android:id="@+id/layoutTeam1"
+    <!-- Background Split -->
+    <View
+        android:id="@+id/bgWe"
         android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/bg_we_dark"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/guidelineCenter"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:id="@+id/bgThey"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/bg_they_dark"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/guidelineCenter"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guidelineCenter"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5" />
+
+    <!-- Team 1 (NÓS) -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:gravity="center"
         android:orientation="vertical"
-        app:layout_constraintEnd_toStartOf="@+id/guideline"
+        android:padding="16dp"
+        app:layout_constraintBottom_toTopOf="@+id/controlBar"
+        app:layout_constraintEnd_toStartOf="@+id/guidelineCenter"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -23,7 +52,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/nome_do_jogador_1"
-            android:textSize="24sp"
+            android:textColor="@color/accent_we"
+            android:textSize="20sp"
+            android:textAllCaps="true"
+            android:letterSpacing="0.1"
             android:textStyle="bold" />
 
         <TextView
@@ -31,69 +63,85 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/score_initial"
-            android:textSize="80sp"
-            android:textColor="?attr/colorPrimary" />
+            android:textColor="@color/white"
+            android:textSize="120sp"
+            android:fontFamily="sans-serif-condensed-light"
+            tools:text="11" />
 
-        <Button
-            android:id="@+id/btnPlus1Team1"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+        <GridLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/plus_1" />
+            android:columnCount="2"
+            android:alignmentMode="alignMargins"
+            android:useDefaultMargins="true">
 
-        <Button
-            android:id="@+id/btnPlus3Team1"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/plus_3" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPlus1Team1"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:text="@string/plus_1"
+                app:backgroundTint="@color/glass_white"
+                android:textColor="@color/white" />
 
-        <Button
-            android:id="@+id/btnPlus6Team1"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/plus_6" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPlus3Team1"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:text="@string/plus_3"
+                app:backgroundTint="@color/glass_white"
+                android:textColor="@color/white" />
 
-        <Button
-            android:id="@+id/btnPlus9Team1"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/plus_9" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPlus6Team1"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:text="@string/plus_6"
+                app:backgroundTint="@color/glass_white"
+                android:textColor="@color/white" />
 
-        <Button
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPlus9Team1"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:text="@string/plus_9"
+                app:backgroundTint="@color/glass_white"
+                android:textColor="@color/white" />
+
+        </GridLayout>
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPlus12Team1"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="wrap_content"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="136dp"
             android:layout_height="wrap_content"
-            android:text="@string/plus_12" />
+            android:text="@string/plus_12"
+            app:backgroundTint="@color/glass_white"
+            android:textColor="@color/white" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnMinus1Team1"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/minus_1"
-            android:textColor="@android:color/holo_red_dark" />
+            android:textColor="@color/text_secondary" />
 
     </LinearLayout>
 
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.5" />
-
+    <!-- Team 2 (ELES) -->
     <LinearLayout
-        android:id="@+id/layoutTeam2"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
         android:gravity="center"
         android:orientation="vertical"
+        android:padding="16dp"
+        app:layout_constraintBottom_toTopOf="@+id/controlBar"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/guideline"
+        app:layout_constraintStart_toEndOf="@+id/guidelineCenter"
         app:layout_constraintTop_toTopOf="parent">
 
         <TextView
@@ -101,7 +149,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/nome_do_jogador_2"
-            android:textSize="24sp"
+            android:textColor="@color/accent_they"
+            android:textSize="20sp"
+            android:textAllCaps="true"
+            android:letterSpacing="0.1"
             android:textStyle="bold" />
 
         <TextView
@@ -109,86 +160,120 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/score_initial"
-            android:textSize="80sp"
-            android:textColor="?attr/colorPrimary" />
+            android:textColor="@color/white"
+            android:textSize="120sp"
+            android:fontFamily="sans-serif-condensed-light"
+            tools:text="09" />
 
-        <Button
-            android:id="@+id/btnPlus1Team2"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+        <GridLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/plus_1" />
+            android:columnCount="2"
+            android:alignmentMode="alignMargins"
+            android:useDefaultMargins="true">
 
-        <Button
-            android:id="@+id/btnPlus3Team2"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/plus_3" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPlus1Team2"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:text="@string/plus_1"
+                app:backgroundTint="@color/glass_white"
+                android:textColor="@color/white" />
 
-        <Button
-            android:id="@+id/btnPlus6Team2"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/plus_6" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPlus3Team2"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:text="@string/plus_3"
+                app:backgroundTint="@color/glass_white"
+                android:textColor="@color/white" />
 
-        <Button
-            android:id="@+id/btnPlus9Team2"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/plus_9" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPlus6Team2"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:text="@string/plus_6"
+                app:backgroundTint="@color/glass_white"
+                android:textColor="@color/white" />
 
-        <Button
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPlus9Team2"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:text="@string/plus_9"
+                app:backgroundTint="@color/glass_white"
+                android:textColor="@color/white" />
+
+        </GridLayout>
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPlus12Team2"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="wrap_content"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="136dp"
             android:layout_height="wrap_content"
-            android:text="@string/plus_12" />
+            android:text="@string/plus_12"
+            app:backgroundTint="@color/glass_white"
+            android:textColor="@color/white" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnMinus1Team2"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/minus_1"
-            android:textColor="@android:color/holo_red_dark" />
+            android:textColor="@color/text_secondary" />
 
     </LinearLayout>
 
-    <Button
-        android:id="@+id/btnReset"
-        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-        android:layout_width="0dp"
+    <!-- Control Bar -->
+    <LinearLayout
+        android:id="@+id/controlBar"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="32dp"
-        android:layout_marginBottom="16dp"
-        android:text="@string/reset_marker"
-        app:layout_constraintBottom_toTopOf="@+id/btnHistorico"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <Button
-        android:id="@+id/btnHistorico"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="32dp"
-        android:layout_marginBottom="16dp"
-        android:text="@string/btn_historico"
-        app:layout_constraintBottom_toTopOf="@+id/btnNomes"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <Button
-        android:id="@+id/btnNomes"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="32dp"
-        android:layout_marginBottom="32dp"
-        android:text="@string/btn_nomes"
+        android:background="#cc000000"
+        android:orientation="horizontal"
+        android:padding="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNomes"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/btn_nomes"
+            android:textColor="@color/white"
+            app:icon="@android:drawable/ic_menu_edit"
+            app:iconTint="@color/white" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHistorico"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/btn_historico"
+            android:textColor="@color/white"
+            app:icon="@android:drawable/ic_menu_recent_history"
+            app:iconTint="@color/white" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnReset"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/btn_limpar"
+            android:textColor="@color/white"
+            app:icon="@android:drawable/ic_menu_revert"
+            app:iconTint="@color/white" />
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

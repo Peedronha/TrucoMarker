@@ -2,4 +2,29 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Split Color Premium Dark -->
+    <color name="bg_we_dark">#0F172A</color> <!-- Slate 900 -->
+    <color name="bg_they_dark">#1E0505</color> <!-- Deep Maroon -->
+
+    <color name="accent_we">#38BDF8</color> <!-- Light Blue -->
+    <color name="accent_they">#FB7185</color> <!-- Rose 400 -->
+
+    <color name="glass_white">#1AFFFFFF</color>
+    <color name="text_secondary">#94A3B8</color>
+
+    <!-- Classic Table Theme -->
+    <color name="felt_green">#35654d</color>
+    <color name="wood_brown">#5D4037</color>
+    <color name="gold">#FFD700</color>
+
+    <!-- Material Cards Theme -->
+    <color name="card_we_bg">#E3F2FD</color>
+    <color name="card_they_bg">#FFEBEE</color>
+    <color name="primary_blue">#1976D2</color>
+    <color name="primary_red">#D32F2F</color>
+
+    <!-- Split Color Theme -->
+    <color name="split_we_bg">#2196F3</color>
+    <color name="split_they_bg">#F44336</color>
 </resources>
