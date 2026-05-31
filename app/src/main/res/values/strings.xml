@@ -1,13 +1,30 @@
 <resources>
     <string name="app_name">Truco Marker</string>
-    <string name="team_we">NÓS</string>
-    <string name="team_they">ELES</string>
     <string name="score_initial">0</string>
     <string name="plus_1">+1</string>
     <string name="plus_3">+3</string>
+    <string name="plus_6">+6</string>
+    <string name="plus_9">+9</string>
+    <string name="plus_12">+12</string>
     <string name="minus_1">-1</string>
-    <string name="reset_marker">LIMPAR MARCADOR</string>
-    <string name="we_won">NÓS GANHAMOS!</string>
-    <string name="they_won">ELES GANHARAM!</string>
-    <string name="marker_reset">Marcador reiniciado</string>
+
+    <string name="nome_do_jogador_1">Jogador 1</string>
+    <string name="nome_do_jogador_2">Jogador 2</string>
+
+    <string name="reset_marker">Zerar Marcador</string>
+    <string name="btn_historico">Histórico de Jogadas</string>
+    <string name="btn_nomes">Personalizar Nomes</string>
+
+    <string name="dialog_title">Fim da Partida</string>
+    <string name="dialog_message">O %1$s ganhou a partida!</string>
+
+    <string name="title_historico">Histórico de Vitórias</string>
+    <string name="jogador1_vitorias">Jogador 1: %1$d vitórias</string>
+    <string name="jogador2_vitorias">Jogador 2: %1$d vitórias</string>
+
+    <string name="btn_voltar">Voltar</string>
+    <string name="btn_confirmar">Confirmar</string>
+
+    <string name="marker_reset_toast">Marcador reiniciado</string>
+    <string name="history_reset_toast">Histórico zerado com sucesso!</string>
 </resources>

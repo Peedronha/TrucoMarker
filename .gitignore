@@ -1,15 +1,35 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+# Build artifacts
+/build/
+/*/build/
+bin/
+gen/
+out/
+
+# Gradle files
+.gradle/
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local configuration file (sdk path, etc)
 local.properties
+
+# IntelliJ / Android Studio
+*.iml
+.idea/
+!.idea/codeStyles/
+!.idea/copyright/
+!.idea/inspectionProfiles/
+!.idea/iconloader.xml
+
+# Keystores (uncomment if you want to ignore them)
+# *.jks
+# *.keystore
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log

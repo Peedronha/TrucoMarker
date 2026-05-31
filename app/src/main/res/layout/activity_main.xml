@@ -22,7 +22,7 @@
             android:id="@+id/tv_nome_jogador1"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/team_we"
+            android:text="@string/nome_do_jogador_1"
             android:textSize="24sp"
             android:textStyle="bold" />
 
@@ -100,7 +100,7 @@
             android:id="@+id/tv_nome_jogador2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/team_they"
+            android:text="@string/nome_do_jogador_2"
             android:textSize="24sp"
             android:textStyle="bold" />
 
@@ -175,7 +175,7 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="32dp"
         android:layout_marginBottom="16dp"
-        android:text="Hist. de Jogadas"
+        android:text="@string/btn_historico"
         app:layout_constraintBottom_toTopOf="@+id/btnNomes"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
@@ -186,7 +186,7 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="32dp"
         android:layout_marginBottom="32dp"
-        android:text="Inf. Nomes"
+        android:text="@string/btn_nomes"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

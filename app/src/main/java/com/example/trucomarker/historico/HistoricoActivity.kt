@@ -1,9 +1,10 @@
-package com.example.trucomarker
+package com.example.trucomarker.historico
 
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import com.example.trucomarker.R
 
 class HistoricoActivity : AppCompatActivity() {
 

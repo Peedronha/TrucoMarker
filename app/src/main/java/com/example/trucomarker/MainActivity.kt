@@ -1,16 +1,18 @@
 package com.example.trucomarker
 
-import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.trucomarker.historico.HistoricoActivity
+import com.example.trucomarker.nomes.NomesActivity
 
 class MainActivity : AppCompatActivity() {
 
@@ -49,13 +51,27 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupListenersPontuacao() {
+        // Vinculação dos botões do Jogador 1 (-1, +1, +3, +6, +9, +12)
+        findViewById<Button>(R.id.btnMinus1Team1).setOnClickListener {
+            if (pontosJ1 > 0) {
+                pontosJ1--
+                atualizarInterface()
+            }
+        }
+
         findViewById<Button>(R.id.btnPlus1Team1).setOnClickListener { adicionarPontos(1, 1) }
         findViewById<Button>(R.id.btnPlus3Team1).setOnClickListener { adicionarPontos(1, 3) }
         findViewById<Button>(R.id.btnPlus6Team1).setOnClickListener { adicionarPontos(1, 6) }
         findViewById<Button>(R.id.btnPlus9Team1).setOnClickListener { adicionarPontos(1, 9) }
         findViewById<Button>(R.id.btnPlus12Team1).setOnClickListener { adicionarPontos(1, 12) }
 
-        // Vinculação dos botões do Jogador 2 (+1, +3, +6, +9, +12)
+        // Vinculação dos botões do Jogador 2 (-1, +1, +3, +6, +9, +12)
+        findViewById<Button>(R.id.btnMinus1Team2).setOnClickListener {
+            if (pontosJ2 > 0) {
+                pontosJ2--
+                atualizarInterface()
+            }
+        }
         findViewById<Button>(R.id.btnPlus1Team2).setOnClickListener { adicionarPontos(2, 1) }
         findViewById<Button>(R.id.btnPlus3Team2).setOnClickListener { adicionarPontos(2, 3) }
         findViewById<Button>(R.id.btnPlus6Team2).setOnClickListener { adicionarPontos(2, 6) }
@@ -70,10 +86,9 @@ class MainActivity : AppCompatActivity() {
             vitoriasJ1 = 0
             vitoriasJ2 = 0
             atualizarInterface()
-            Toast.makeText(this, "Histórico zerado com sucesso!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.marker_reset_toast), Toast.LENGTH_SHORT).show()
         }
 
-        // IMPLEMENTAÇÃO: Navegação com Intent passando o estado atual da partida
         findViewById<Button>(R.id.btnHistorico).setOnClickListener {
             val intent = Intent(this, HistoricoActivity::class.java).apply {
                 putExtra("EXTRA_NOME_J1", nomeJ1)
@@ -83,7 +98,16 @@ class MainActivity : AppCompatActivity() {
             }
             startActivity(intent)
         }
+
+        findViewById<Button>(R.id.btnNomes).setOnClickListener {
+            val intent = Intent(this, NomesActivity::class.java).apply {
+                putExtra("EXTRA_ATUAL_J1", nomeJ1)
+                putExtra("EXTRA_ATUAL_J2", nomeJ2)
+            }
+            nomesResultLauncher.launch(intent)
+        }
     }
+
     private fun adicionarPontos(jogador: Int, pontos: Int) {
         if (jogador == 1) {
             pontosJ1 += pontos
@@ -104,16 +128,27 @@ class MainActivity : AppCompatActivity() {
 
     private fun exibirDialogVitoria(nomeGanhador: String) {
         AlertDialog.Builder(this).apply {
-            setTitle("Fim da Partida")
-            setMessage("O $nomeGanhador ganhou a partida!")
+            setTitle(getString(R.string.dialog_title))
+            setMessage(getString(R.string.dialog_message, nomeGanhador))
             setCancelable(false)
-            setPositiveButton("OK") { dialog, _ ->
+            setPositiveButton(android.R.string.ok) { dialog, _ ->
                 pontosJ1 = 0
                 pontosJ2 = 0
                 atualizarInterface()
                 dialog.dismiss()
             }
             show()
+        }
+    }
+
+    private val nomesResultLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == RESULT_OK) {
+            val data = result.data
+            nomeJ1 = data?.getStringExtra("RESULT_NOME_J1") ?: "Jogador 1"
+            nomeJ2 = data?.getStringExtra("RESULT_NOME_J2") ?: "Jogador 2"
+            atualizarInterface()
         }
     }
 

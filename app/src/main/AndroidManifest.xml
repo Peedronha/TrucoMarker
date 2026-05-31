@@ -12,9 +12,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.TrucoMarker">
         <activity
-            android:name=".HistoricoActivity"
+            android:name=".historico.HistoricoActivity"
             android:exported="false" />
-
+        <activity
+            android:name=".nomes.NomesActivity"
+            android:exported="false" />
         <activity
             android:name=".MainActivity"
             android:exported="true">
