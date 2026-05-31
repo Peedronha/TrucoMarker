@@ -1,3 +1,13 @@
 <resources>
-    <string name="app_name">TrucoMarker</string>
+    <string name="app_name">Truco Marker</string>
+    <string name="team_we">NÓS</string>
+    <string name="team_they">ELES</string>
+    <string name="score_initial">0</string>
+    <string name="plus_1">+1</string>
+    <string name="plus_3">+3</string>
+    <string name="minus_1">-1</string>
+    <string name="reset_marker">LIMPAR MARCADOR</string>
+    <string name="we_won">NÓS GANHAMOS!</string>
+    <string name="they_won">ELES GANHARAM!</string>
+    <string name="marker_reset">Marcador reiniciado</string>
 </resources>
