@@ -13,17 +13,15 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.trucomarker.databinding.ActivityMainBinding
 import com.example.trucomarker.historico.HistoricoActivity
+import com.example.trucomarker.logic.TrucoLogic
 import com.example.trucomarker.nomes.NomesActivity
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var sharedPreferences: SharedPreferences
-
-    private var pontosJ1 = 0
-    private var pontosJ2 = 0
-    private var vitoriasJ1 = 0
-    private var vitoriasJ2 = 0
+    
+    private val logic = TrucoLogic()
 
     private var nomeJ1 = "Jogador 1"
     private var nomeJ2 = "Jogador 2"
@@ -45,8 +43,8 @@ class MainActivity : AppCompatActivity() {
         carregarDados()
 
         if (savedInstanceState != null) {
-            pontosJ1 = savedInstanceState.getInt("PONTOS_J1")
-            pontosJ2 = savedInstanceState.getInt("PONTOS_J2")
+            logic.pontosJ1 = savedInstanceState.getInt("PONTOS_J1")
+            logic.pontosJ2 = savedInstanceState.getInt("PONTOS_J2")
         }
 
         setupListeners()
@@ -55,8 +53,8 @@ class MainActivity : AppCompatActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        outState.putInt("PONTOS_J1", pontosJ1)
-        outState.putInt("PONTOS_J2", pontosJ2)
+        outState.putInt("PONTOS_J1", logic.pontosJ1)
+        outState.putInt("PONTOS_J2", logic.pontosJ2)
     }
 
     private fun setupListeners() {
@@ -67,10 +65,8 @@ class MainActivity : AppCompatActivity() {
         binding.btnPlus9Team1.setOnClickListener { adicionarPontos(1, 9) }
         binding.btnPlus12Team1.setOnClickListener { adicionarPontos(1, 12) }
         binding.btnMinus1Team1.setOnClickListener {
-            if (pontosJ1 > 0) {
-                pontosJ1--
-                atualizarInterface()
-            }
+            logic.decrementarPonto(1)
+            atualizarInterface()
         }
 
         // Pontuação Jogador 2
@@ -80,23 +76,18 @@ class MainActivity : AppCompatActivity() {
         binding.btnPlus9Team2.setOnClickListener { adicionarPontos(2, 9) }
         binding.btnPlus12Team2.setOnClickListener { adicionarPontos(2, 12) }
         binding.btnMinus1Team2.setOnClickListener {
-            if (pontosJ2 > 0) {
-                pontosJ2--
-                atualizarInterface()
-            }
+            logic.decrementarPonto(2)
+            atualizarInterface()
         }
 
-        // Controles
-        binding.btnReset.setOnClickListener {
-            confirmarReset()
-        }
+        binding.btnReset.setOnClickListener { confirmarReset() }
 
         binding.btnHistorico.setOnClickListener {
             val intent = Intent(this, HistoricoActivity::class.java).apply {
                 putExtra("EXTRA_NOME_J1", nomeJ1)
                 putExtra("EXTRA_NOME_J2", nomeJ2)
-                putExtra("EXTRA_VITORIAS_J1", vitoriasJ1)
-                putExtra("EXTRA_VITORIAS_J2", vitoriasJ2)
+                putExtra("EXTRA_VITORIAS_J1", logic.vitoriasJ1)
+                putExtra("EXTRA_VITORIAS_J2", logic.vitoriasJ2)
             }
             startActivity(intent)
         }
@@ -111,22 +102,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun adicionarPontos(jogador: Int, pontos: Int) {
-        if (jogador == 1) {
-            pontosJ1 += pontos
-            if (pontosJ1 >= 12) {
-                pontosJ1 = 12
-                vitoriasJ1++
-                salvarDados()
-                exibirDialogVitoria(nomeJ1)
-            }
-        } else {
-            pontosJ2 += pontos
-            if (pontosJ2 >= 12) {
-                pontosJ2 = 12
-                vitoriasJ2++
-                salvarDados()
-                exibirDialogVitoria(nomeJ2)
-            }
+        val ganhou = logic.adicionarPontos(jogador, pontos)
+        if (ganhou) {
+            salvarDados()
+            val nomeGanhador = if (jogador == 1) nomeJ1 else nomeJ2
+            exibirDialogVitoria(nomeGanhador)
         }
         atualizarInterface()
     }
@@ -137,8 +117,7 @@ class MainActivity : AppCompatActivity() {
             setMessage(getString(R.string.dialog_message, nomeGanhador))
             setCancelable(false)
             setPositiveButton(android.R.string.ok) { dialog, _ ->
-                pontosJ1 = 0
-                pontosJ2 = 0
+                logic.resetPartida()
                 atualizarInterface()
                 dialog.dismiss()
             }
@@ -150,19 +129,14 @@ class MainActivity : AppCompatActivity() {
         AlertDialog.Builder(this).apply {
             setTitle("Reiniciar Tudo?")
             setMessage("Isso apagará os pontos, vitórias e nomes. Deseja continuar?")
-            setPositiveButton("Sim") { _, _ ->
-                resetTotal()
-            }
+            setPositiveButton("Sim") { _, _ -> resetTotal() }
             setNegativeButton("Não", null)
             show()
         }
     }
 
     private fun resetTotal() {
-        pontosJ1 = 0
-        pontosJ2 = 0
-        vitoriasJ1 = 0
-        vitoriasJ2 = 0
+        logic.resetTotal()
         nomeJ1 = "Jogador 1"
         nomeJ2 = "Jogador 2"
         salvarDados()
@@ -183,25 +157,26 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun atualizarInterface() {
-        binding.tvScoreTeam1.text = pontosJ1.toString()
-        binding.tvScoreTeam2.text = pontosJ2.toString()
+        binding.tvScoreTeam1.text = logic.pontosJ1.toString()
+        binding.tvScoreTeam2.text = logic.pontosJ2.toString()
         binding.tvNomeJogador1.text = "$nomeJ1: "
         binding.tvNomeJogador2.text = "$nomeJ2: "
     }
 
     private fun salvarDados() {
-        val editor = sharedPreferences.edit()
-        editor.putString("NOME_J1", nomeJ1)
-        editor.putString("NOME_J2", nomeJ2)
-        editor.putInt("VITORIAS_J1", vitoriasJ1)
-        editor.putInt("VITORIAS_J2", vitoriasJ2)
-        editor.apply()
+        sharedPreferences.edit().apply {
+            putString("NOME_J1", nomeJ1)
+            putString("NOME_J2", nomeJ2)
+            putInt("VITORIAS_J1", logic.vitoriasJ1)
+            putInt("VITORIAS_J2", logic.vitoriasJ2)
+            apply()
+        }
     }
 
     private fun carregarDados() {
         nomeJ1 = sharedPreferences.getString("NOME_J1", "Jogador 1") ?: "Jogador 1"
         nomeJ2 = sharedPreferences.getString("NOME_J2", "Jogador 2") ?: "Jogador 2"
-        vitoriasJ1 = sharedPreferences.getInt("VITORIAS_J1", 0)
-        vitoriasJ2 = sharedPreferences.getInt("VITORIAS_J2", 0)
+        logic.vitoriasJ1 = sharedPreferences.getInt("VITORIAS_J1", 0)
+        logic.vitoriasJ2 = sharedPreferences.getInt("VITORIAS_J2", 0)
     }
 }
